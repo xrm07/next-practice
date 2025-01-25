@@ -17,9 +17,6 @@ importers:
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
-      lefthook:
-        specifier: ^1.10.10
-        version: 1.10.10
       lucide-react:
         specifier: ^0.474.0
         version: 0.474.0(react@19.0.0)
@@ -54,6 +51,9 @@ importers:
       '@types/react-dom':
         specifier: ^19
         version: 19.0.3(@types/react@19.0.8)
+      lefthook:
+        specifier: ^1.10.10
+        version: 1.10.10
       postcss:
         specifier: ^8
         version: 8.5.1
