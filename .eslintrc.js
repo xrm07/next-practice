@@ -21,6 +21,9 @@ module.exports = {
     'eslint:recommended',
     'plugin:@typescript-eslint/recommended',
     'plugin:@next/next/recommended',
+    'plugin:react/recommended',
+    'plugin:react/jsx-runtime',
+    'plugin:react-hooks/recommended',
   ],
   rules: {
     'react/jsx-sort-props': 'error',
@@ -45,10 +48,21 @@ module.exports = {
         pathGroupsExcludedImportTypes: ['builtin'],
       },
     ],
-    "react/function-component-definition": [
-  2,
-  { "namedComponents": "arrow-function" }
-]
+    'react/destructuring-assignment': 'error',
+    'react/function-component-definition': [
+      'error',
+      {
+        namedComponents: 'arrow-function',
+        unnamedComponents: 'arrow-function',
+      },
+    ],
+    'react/jsx-boolean-value': 'error',
+    'react/jsx-fragments': 'error',
+    'react/jsx-curly-brace-presence': 'error',
+    'react/jsx-no-useless-fragment': 'error',
+    'react/self-closing-comp': 'error',
+    'react/jsx-pascal-case': 'error',
+    'react/no-danger': 'error',
   },
   "overrides": [
     {
