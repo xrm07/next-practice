@@ -1,7 +1,8 @@
-import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 
-export default function Home() {
+import { Button } from '@/components/ui/button';
+
+export const Home = () => {
   const [title, setTitle] = useState('Hello, Tailwind CSS!');
   const handleClick = () => {
     setTitle('Hello, Next.js!');
@@ -17,4 +18,6 @@ export default function Home() {
       </div>
     </div>
   );
-}
+};
+
+export default Home;

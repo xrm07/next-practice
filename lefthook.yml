@@ -7,4 +7,4 @@ pre-commit:
   parallel: true
   jobs:
     - name: biome
-      run: pnpm biome check .
+      run: pnpm run lint
