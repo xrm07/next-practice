@@ -11,7 +11,7 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "pnpm biome check --write --unsafe ."
+    "lint": "pnpm biome check --write --unsafe . && eslint ."
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.1.1",
@@ -30,6 +30,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "eslint": "^9.19.0",
     "lefthook": "^1.10.10",
     "postcss": "^8",
     "tailwindcss": "4.0.0",
