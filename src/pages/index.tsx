@@ -1,13 +1,18 @@
 import { Button } from '@/components/ui/button';
-import Link from 'next/link';
+import { useState } from 'react';
 
 export default function Home() {
+  const [title, setTitle] = useState('Hello, Tailwind CSS!');
+  const handleClick = () => {
+    setTitle('Hello, Next.js!');
+  };
+
   return (
     <div className='flex min-h-screen items-center justify-center bg-gray-100'>
       <div className='text-center'>
-        <h1 className='font-bold text-4xl'>Hello, Tailwind CSS!</h1>
-        <Button asChild className='mt-4'>
-          <Link href='https://algo-method.co.jp'>アルゴ式</Link>
+        <h1 className='font-bold text-4xl'>{title}</h1>
+        <Button className='mt-4' onClick={() => handleClick()}>
+          文字を変える
         </Button>
       </div>
     </div>
