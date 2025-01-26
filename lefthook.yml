@@ -8,3 +8,9 @@ pre-commit:
   jobs:
     - name: biome
       run: pnpm run lint
+
+post-merge:
+  commands:
+    pnpm:
+      glob: "{package.json,pnpm-lock.yaml}"
+      run: pnpm install
