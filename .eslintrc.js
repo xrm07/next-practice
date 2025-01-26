@@ -63,6 +63,12 @@ module.exports = {
     'react/self-closing-comp': 'error',
     'react/jsx-pascal-case': 'error',
     'react/no-danger': 'error',
+    "no-restricted-imports": [
+          "error",
+          {
+            "patterns": ["../"]
+          }
+        ]
   },
   "overrides": [
     {
