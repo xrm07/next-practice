@@ -8,30 +8,44 @@
   },
   "private": true,
   "scripts": {
+    "setup": "pnpm install && pnpm prisma migrate reset --force && pnpm prisma migrate dev --name init && pnpm seed",
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
     "lint": "pnpm biome check . && eslint .",
-    "lint:fix": "pnpm biome check . --write --unsafe && eslint . --fix"
+    "lint:fix": "pnpm biome check . --write --unsafe && eslint . --fix",
+    "seed": "prisma migrate reset --force && prisma migrate dev --name init&&tsx ./prisma/seed.ts"
   },
   "dependencies": {
+    "@hono/node-server": "^1.13.7",
+    "@hono/swagger-ui": "^0.5.0",
+    "@hono/zod-validator": "^0.4.2",
+    "@prisma/client": "^6.3.0",
     "@radix-ui/react-slot": "^1.1.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "hono": "^4.6.19",
     "lucide-react": "^0.474.0",
     "next": "^15.1.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
     "tailwind-merge": "^2.6.0",
-    "tailwindcss-animate": "^1.0.7"
+    "tailwindcss-animate": "^1.0.7",
+    "zod": "^3.24.1",
+    "zod-prisma-types": "^3.2.1"
   },
   "devDependencies": {
     "@biomejs/biome": "1.9.4",
+    "@faker-js/faker": "^9.4.0",
     "@next/eslint-plugin-next": "^15.1.6",
     "@tailwindcss/postcss": "^4.0.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/swagger-jsdoc": "^6.0.4",
+    "@types/swagger-ui-express": "^4.1.7",
     "@typescript-eslint/eslint-plugin": "^8.21.0",
     "eslint": "^8",
     "eslint-config-next": "^15.1.6",
@@ -42,7 +56,9 @@
     "eslint-plugin-react": "^7.37.4",
     "lefthook": "^1.10.10",
     "postcss": "^8",
+    "prisma": "^6.3.0",
     "tailwindcss": "4.0.0",
+    "tsx": "^4.19.2",
     "typescript": "^5"
   }
 }
