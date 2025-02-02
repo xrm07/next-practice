@@ -10,6 +10,12 @@ const swaggerSpec = swaggerJSDoc({
       version: '1.0.0',
       description: 'ブログ記事を管理するためのAPI',
     },
+    servers: [
+      {
+        url: 'http://localhost:3000/api',
+        description: 'ローカル開発環境',
+      },
+    ],
     paths: {
       '/blogs': {
         get: {
@@ -20,22 +26,31 @@ const swaggerSpec = swaggerJSDoc({
               content: {
                 'application/json': {
                   schema: {
-                    type: 'array',
-                    items: {
-                      type: 'object',
-                      properties: {
-                        id: { example: 'id', type: 'string' },
-                        title: { example: 'タイトル', type: 'string' },
-                        author: {
+                    type: 'object',
+                    properties: {
+                      blogs: {
+                        type: 'array',
+                        items: {
                           type: 'object',
                           properties: {
-                            name: { example: 'ユーザ名', type: 'string' },
-                            image: { example: 'ユーザ画像URL', type: 'string' },
+                            id: { example: 'id', type: 'string' },
+                            title: { example: 'タイトル', type: 'string' },
+                            author: {
+                              type: 'object',
+                              properties: {
+                                name: { example: 'ユーザ名', type: 'string' },
+                                image: {
+                                  example: 'ユーザ画像URL',
+                                  type: 'string',
+                                },
+                              },
+                            },
+                            createdAt: { type: 'string' },
+                            updatedAt: { type: 'string' },
                           },
                         },
-                        createdAt: { type: 'string' },
-                        updatedAt: { type: 'string' },
                       },
+                      total: { example: 10, type: 'number' },
                     },
                   },
                 },
