@@ -200,7 +200,7 @@ const swaggerSpec = swaggerJSDoc({
             },
           },
           responses: {
-            201: {
+            200: {
               description: 'ブログの更新',
               content: {
                 'application/json': {
