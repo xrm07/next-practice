@@ -6,7 +6,7 @@ export const deleteBlog = new Hono().delete(async (c) => {
   try {
     const id = c.req.param('id');
     await db.blog.delete({ where: { id } });
-    return c.json({ message: 'ブログを削除しました' }, 200);
+    return c.status(204);
   } catch (error) {
     if ((error as { code: string }).code === 'P2025') {
       return c.json({ error: 'ブログが見つかりません' }, 404);
