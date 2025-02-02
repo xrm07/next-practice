@@ -13,7 +13,7 @@ const swaggerSpec = swaggerJSDoc({
     paths: {
       '/blogs': {
         get: {
-          summary: 'すべてのブログを取得',
+          summary: 'すべてのブログを取得(新しい順)',
           responses: {
             200: {
               description: 'ブログの一覧',
@@ -24,10 +24,17 @@ const swaggerSpec = swaggerJSDoc({
                     items: {
                       type: 'object',
                       properties: {
-                        id: { type: 'string' },
-                        title: { type: 'string' },
-                        userName: { type: 'string' },
-                        userImage: { type: 'string' },
+                        id: { example: 'id', type: 'string' },
+                        title: { example: 'タイトル', type: 'string' },
+                        author: {
+                          type: 'object',
+                          properties: {
+                            name: { example: 'ユーザ名', type: 'string' },
+                            image: { example: 'ユーザ画像URL', type: 'string' },
+                          },
+                        },
+                        createdAt: { type: 'string' },
+                        updatedAt: { type: 'string' },
                       },
                     },
                   },
@@ -57,16 +64,6 @@ const swaggerSpec = swaggerJSDoc({
                       required: true,
                       type: 'string',
                     },
-                    userName: {
-                      example: 'ユーザ名',
-                      pattern: '.*\\S.*',
-                      required: true,
-                      type: 'string',
-                    },
-                    userImage: {
-                      type: 'string',
-                      example: 'ユーザ画像URL',
-                    },
                   },
                 },
               },
@@ -80,11 +77,18 @@ const swaggerSpec = swaggerJSDoc({
                   schema: {
                     type: 'object',
                     properties: {
-                      id: { type: 'string' },
-                      title: { type: 'string' },
-                      content: { type: 'string' },
-                      userName: { type: 'string' },
-                      userImage: { type: 'string' },
+                      id: { example: 'id', type: 'string' },
+                      title: { example: 'タイトル', type: 'string' },
+                      content: { example: '内容', type: 'string' },
+                      author: {
+                        type: 'object',
+                        properties: {
+                          name: { example: 'ユーザ名', type: 'string' },
+                          image: { example: 'ユーザ画像URL', type: 'string' },
+                        },
+                      },
+                      createdAt: { type: 'string' },
+                      updatedAt: { type: 'string' },
                     },
                   },
                 },
@@ -92,7 +96,7 @@ const swaggerSpec = swaggerJSDoc({
             },
             400: {
               description:
-                'title, content, userNameが空白文字の場合やパラメータが不正な場合',
+                'title, contentが空白文字の場合やパラメータが不正な場合',
               content: {
                 'application/json': {
                   schema: {
@@ -112,7 +116,7 @@ const swaggerSpec = swaggerJSDoc({
       },
       '/blogs/{id}': {
         get: {
-          summary: 'IDで指定されたブログを取得',
+          summary: '指定されたIDのブログを取得',
           parameters: [
             {
               name: 'id',
@@ -132,11 +136,34 @@ const swaggerSpec = swaggerJSDoc({
                   schema: {
                     type: 'object',
                     properties: {
-                      id: { type: 'string' },
-                      title: { type: 'string' },
-                      content: { type: 'string' },
-                      userName: { type: 'string' },
-                      userImage: { type: 'string' },
+                      id: { example: 'id', type: 'string' },
+                      title: { example: 'タイトル', type: 'string' },
+                      content: { example: '内容', type: 'string' },
+                      author: {
+                        type: 'object',
+                        properties: {
+                          name: { example: 'ユーザ名', type: 'string' },
+                          image: { example: 'ユーザ画像URL', type: 'string' },
+                        },
+                      },
+                      createdAt: { type: 'string' },
+                      updatedAt: { type: 'string' },
+                    },
+                  },
+                },
+              },
+            },
+            404: {
+              description: '指定されたIDのブログが見つからない場合',
+              content: {
+                'application/json': {
+                  schema: {
+                    type: 'object',
+                    properties: {
+                      error: {
+                        type: 'string',
+                        example: 'ブログが見つかりません',
+                      },
                     },
                   },
                 },
@@ -146,7 +173,7 @@ const swaggerSpec = swaggerJSDoc({
         },
 
         put: {
-          summary: 'IDで指定されたブログを更新',
+          summary: '指定されたIDのブログを更新',
           parameters: [
             {
               name: 'id',
@@ -167,8 +194,6 @@ const swaggerSpec = swaggerJSDoc({
                   properties: {
                     title: { type: 'string' },
                     content: { type: 'string' },
-                    userName: { type: 'string' },
-                    userImage: { type: 'string' },
                   },
                 },
               },
@@ -182,11 +207,34 @@ const swaggerSpec = swaggerJSDoc({
                   schema: {
                     type: 'object',
                     properties: {
-                      id: { type: 'string' },
-                      title: { type: 'string' },
-                      content: { type: 'string' },
-                      userName: { type: 'string' },
-                      userImage: { type: 'string' },
+                      id: { example: 'id', type: 'string' },
+                      title: { example: 'タイトル', type: 'string' },
+                      content: { example: '内容', type: 'string' },
+                      author: {
+                        type: 'object',
+                        properties: {
+                          name: { example: 'ユーザ名', type: 'string' },
+                          image: { example: 'ユーザ画像URL', type: 'string' },
+                        },
+                      },
+                      createdAt: { type: 'string' },
+                      updatedAt: { type: 'string' },
+                    },
+                  },
+                },
+              },
+            },
+            404: {
+              description: '指定されたIDのブログが見つからない場合',
+              content: {
+                'application/json': {
+                  schema: {
+                    type: 'object',
+                    properties: {
+                      error: {
+                        type: 'string',
+                        example: 'ブログが見つかりません',
+                      },
                     },
                   },
                 },
@@ -195,7 +243,7 @@ const swaggerSpec = swaggerJSDoc({
           },
         },
         delete: {
-          summary: 'IDで指定されたブログを削除',
+          summary: '指定されたIDのブログを削除',
           parameters: [
             {
               name: 'id',
@@ -210,6 +258,22 @@ const swaggerSpec = swaggerJSDoc({
           responses: {
             204: {
               description: 'ブログの削除',
+            },
+            404: {
+              description: '指定されたIDのブログが見つからない場合',
+              content: {
+                'application/json': {
+                  schema: {
+                    type: 'object',
+                    properties: {
+                      error: {
+                        type: 'string',
+                        example: 'ブログが見つかりません',
+                      },
+                    },
+                  },
+                },
+              },
             },
           },
         },
