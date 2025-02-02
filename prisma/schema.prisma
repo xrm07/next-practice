@@ -15,12 +15,12 @@ datasource db {
 }
 
 model Blog {
-  id        String  @id @default(cuid())
-  title     String
-  content   String
-  published Boolean  @default(false)
-  userName  String
-  userImage String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id          String  @id @default(cuid())
+  title       String
+  content     String
+  isPublished Boolean  @default(false)
+  userName    String
+  userImage   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
