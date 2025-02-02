@@ -18,8 +18,8 @@ async function main() {
       title: faker.lorem.sentence(),
       content: await fetchMarkdownContent(),
       isPublished: faker.datatype.boolean(),
-      userName: faker.person.firstName(),
-      userImage: faker.image.avatar(),
+      authorName: faker.person.firstName(),
+      authorImage: faker.image.avatar(),
       createdAt: faker.date.past(),
     })),
   );

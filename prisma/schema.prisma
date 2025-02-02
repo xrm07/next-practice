@@ -19,8 +19,8 @@ model Blog {
   title       String
   content     String
   isPublished Boolean  @default(false)
-  userName    String
-  userImage   String
+  authorName  String
+  authorImage String
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
