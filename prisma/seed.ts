@@ -17,7 +17,7 @@ async function main() {
     Array.from({ length: 30 }).map(async () => ({
       title: faker.lorem.sentence(),
       content: await fetchMarkdownContent(),
-      published: faker.datatype.boolean(),
+      isPublished: faker.datatype.boolean(),
       authorName: faker.person.firstName(),
       authorImage: faker.image.avatar(),
       createdAt: faker.date.past(),
