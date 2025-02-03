@@ -1,11 +1,6 @@
 name: lint
 
-on:
-  issue_comment:
-  pull_request:
-  push:
-    branches:
-      - main
+on: push
 
 jobs:
   check:
@@ -20,11 +15,11 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v2.2.2
-        with:
-          version: 9.14.2
-        run: corepack enable
+      # - name: Setup pnpm
+      #   uses: pnpm/action-setup@v2.2.2
+      #   with:
+      #     version: 9.14.2
+      #   run: corepack enable
 
       - name: Install dependencies
         run: pnpm install
