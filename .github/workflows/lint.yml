@@ -19,7 +19,10 @@ jobs:
         with:
           node-version: "22"
 
-      - name: setup pnpm
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2.2.2
+        with:
+          version: 9.14.2
         run: corepack enable
 
       - name: Install dependencies
