@@ -24,7 +24,7 @@ jobs:
         with:
           version: 9.15.4
 
-      - name: Setup pnpm cache
+      - name: Setup corepack
         run: corepack enable
 
       - name: Install dependencies
