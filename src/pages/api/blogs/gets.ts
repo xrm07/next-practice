@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 
 import { db } from '@/lib/db';
 
-export const getBlogs = new Hono().get('/', async (c) => {
+export const getBlogs = new Hono().get(async (c) => {
   try {
     const [blogs, total] = await Promise.all([
       db.blog.findMany({

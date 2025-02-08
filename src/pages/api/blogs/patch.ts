@@ -1,8 +1,9 @@
 import { Hono } from 'hono';
+import type { Context } from 'hono';
 
 import { db } from '@/lib/db';
 
-export const putBlog = new Hono().put(async (c) => {
+export const patchBlog = new Hono().patch(async (c: Context) => {
   try {
     const id = c.req.param('id');
     const { title, content } = await c.req.json();
