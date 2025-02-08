@@ -187,7 +187,7 @@ const swaggerSpec = swaggerJSDoc({
           },
         },
 
-        put: {
+        patch: {
           summary: '指定されたIDのブログを更新',
           parameters: [
             {
