@@ -16,17 +16,7 @@
     ]
   },
   "organizeImports": {
-    "enabled": true,
-    "ignore": [
-      "**/coverage/**",
-      "**/dist/**",
-      "**/.next/**",
-      "**/.vercel/**",
-      "**/node_modules/**",
-      "*.html",
-      "*.css",
-      "*.js"
-    ]
+    "enabled": false
   },
   "linter": {
     "enabled": true,
@@ -90,11 +80,23 @@
   "overrides": [
     {
       "include": ["*.ts", "*.tsx"],
-      "linter": { "rules": { "suspicious": { "noConsole": "error" } } }
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noConsole": "error"
+          }
+        }
+      }
     },
     {
       "include": ["src/pages/**/*", "src/app/**/*"],
-      "linter": { "rules": { "style": { "noDefaultExport": "off" } } }
+      "linter": {
+        "rules": {
+          "style": {
+            "noDefaultExport": "off"
+          }
+        }
+      }
     }
   ]
 }

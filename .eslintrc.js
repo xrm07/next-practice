@@ -27,6 +27,27 @@ module.exports = {
   ],
   rules: {
     'react/jsx-sort-props': 'error',
+    'import/order': [
+      'error',
+      {
+        alphabetize: {
+          caseInsensitive: true,
+          order: 'asc',
+        },
+        groups: [
+          'builtin',
+          'external',
+          'internal',
+          'parent',
+          'sibling',
+          'index',
+          'object',
+          'type',
+        ],
+        'newlines-between': 'always',
+        pathGroupsExcludedImportTypes: ['builtin'],
+      },
+    ],
     'react/destructuring-assignment': 'error',
     'react/function-component-definition': [
       'error',
