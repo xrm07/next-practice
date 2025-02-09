@@ -8,8 +8,6 @@ pre-commit:
   jobs:
     - name: biome
       run: pnpm run lint
-    - name: build
-      run: pnpm run build
 
 post-merge:
   commands:
