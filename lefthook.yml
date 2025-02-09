@@ -6,10 +6,10 @@ pre-push:
 pre-commit:
   parallel: true
   jobs:
-    - name: build
-      run: pnpm run build
     - name: biome
       run: pnpm run lint
+    - name: build
+      run: pnpm run build
 
 post-merge:
   commands:
