@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 
 import { db } from '@/lib/db';
 
-export const deleteBlog = new Hono().delete(async (c) => {
+export const deleteBlog = new Hono().delete('/', async (c) => {
   try {
     const id = c.req.param('id');
     await db.blog.delete({ where: { id } });

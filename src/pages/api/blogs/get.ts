@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 
 import { db } from '@/lib/db';
 
-export const getBlog = new Hono().get(async (c) => {
+export const getBlog = new Hono().get('/', async (c) => {
   try {
     const id = c.req.param('id');
     const blog = await db.blog.findUnique({
