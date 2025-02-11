@@ -4,7 +4,7 @@ import type { Context } from 'hono';
 
 import { db } from '@/lib/db';
 
-export const patchBlog = new Hono().patch(async (c: Context) => {
+export const patchBlog = new Hono().patch('/', async (c: Context) => {
   try {
     const id = c.req.param('id');
     const { title, content } = await c.req.json();
