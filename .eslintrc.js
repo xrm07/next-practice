@@ -15,7 +15,7 @@ module.exports = {
     '@next/eslint-plugin-next',
     'prefer-arrow-functions',
     'import',
-     'jsx-a11y'
+    'jsx-a11y',
   ],
   extends: [
     'eslint:recommended',
@@ -63,22 +63,22 @@ module.exports = {
     'react/self-closing-comp': 'error',
     'react/jsx-pascal-case': 'error',
     'react/no-danger': 'error',
-    "no-restricted-imports": [
-          "error",
-          {
-            "patterns": ["../"]
-          }
-        ]
+    'no-restricted-imports': [
+      'error',
+      {
+        patterns: ['../'],
+      },
+    ],
   },
-  "overrides": [
+  overrides: [
     {
-      "files": ["./**"],
-      "rules": {
-        "no-var": "off",
-        "no-undef": "off",
-        "@typescript-eslint/no-unused-vars": ["off"],
-        "@typescript-eslint/no-explicit-any": ["off"],
-      }
-    }
-  ]
+      files: ['./**'],
+      rules: {
+        'no-var': 'off',
+        'no-undef': 'off',
+        '@typescript-eslint/no-unused-vars': ['off'],
+        '@typescript-eslint/no-explicit-any': ['off'],
+      },
+    },
+  ],
 };
