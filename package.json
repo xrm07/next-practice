@@ -14,7 +14,8 @@
     "start": "next start",
     "lint": "pnpm biome check . && eslint .",
     "lint:fix": "pnpm biome check . --write --unsafe && eslint . --fix",
-    "seed": "prisma migrate reset --force && prisma migrate dev --name init&&tsx ./prisma/seed.ts"
+    "seed": "prisma migrate reset --force && prisma migrate dev --name init&&tsx ./prisma/seed.ts",
+    "test": "jest"
   },
   "dependencies": {
     "@hono/node-server": "^1.13.7",
@@ -41,6 +42,7 @@
     "@faker-js/faker": "^9.4.0",
     "@next/eslint-plugin-next": "^15.1.6",
     "@tailwindcss/postcss": "^4.0.0",
+    "@types/jest": "^29.5.14",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -54,10 +56,14 @@
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-prefer-arrow-functions": "^3.6.2",
     "eslint-plugin-react": "^7.37.4",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
     "lefthook": "^1.10.10",
     "postcss": "^8",
     "prisma": "^6.3.0",
     "tailwindcss": "4.0.0",
+    "ts-jest": "^29.2.5",
+    "ts-node": "^10.9.2",
     "tsx": "^4.19.2",
     "typescript": "^5"
   }
