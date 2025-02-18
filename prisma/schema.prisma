@@ -9,6 +9,12 @@ generator client {
   binaryTargets = ["native", "linux-arm64-openssl-1.1.x", "debian-openssl-1.1.x"]
 }
 
+generator fabbrica {
+  provider = "prisma-fabbrica"
+  output   = "../src/lib/fabbrica"
+  tsconfig = "../tsconfig.json"
+}
+
 datasource db {
   provider = "sqlite"
   url      = env("DATABASE_URL")

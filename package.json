@@ -46,6 +46,7 @@
     "@faker-js/faker": "^9.4.0",
     "@next/eslint-plugin-next": "^15.1.6",
     "@quramy/jest-prisma-node": "^1.8.1",
+    "@quramy/prisma-fabbrica": "^2.2.2",
     "@types/jest": "^29.5.14",
     "@types/node": "^20",
     "@types/react": "^19",
