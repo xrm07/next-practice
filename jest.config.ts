@@ -6,7 +6,8 @@ const config: Config = {
   },
   moduleFileExtensions: ['js', 'json', 'jsx', 'ts', 'tsx', 'node'],
   roots: ['<rootDir>/src/tests'],
-  testEnvironment: 'node',
+  setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
+  testEnvironment: '@quramy/jest-prisma-node/environment',
   transform: {
     '^.+\\.tsx?$': 'ts-jest',
   },
