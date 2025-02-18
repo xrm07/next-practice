@@ -24,11 +24,7 @@ async function main() {
     })),
   );
 
-  for (const data of blogData) {
-    await db.blog.create({
-      data,
-    });
-  }
+  await db.blog.createMany({ data: blogData });
 }
 
 main()
