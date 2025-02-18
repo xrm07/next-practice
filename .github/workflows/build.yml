@@ -27,8 +27,8 @@ jobs:
       - name: Setup corepack
         run: corepack enable
 
-      - name: Install dependencies
-        run: pnpm install
+      - name: Run Setup
+        run: pnpm setup
 
       - name: Run build
         run: pnpm run build
