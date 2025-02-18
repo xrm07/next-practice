@@ -14,8 +14,8 @@
     "start": "next start",
     "lint": "pnpm biome check . && eslint .",
     "lint:fix": "pnpm biome check . --write --unsafe && eslint . --fix",
-    "seed": "dotenv -e .env.development -- sh -c 'prisma migrate reset --force --skip-seed && prisma migrate dev && tsx ./prisma/seed.ts'",
-    "test": "dotenv -e .env.test -- sh -c 'prisma migrate reset --force --skip-seed && prisma migrate dev && jest'"
+    "seed": "dotenv -e .env.development -- sh -c 'prisma migrate reset --force && prisma migrate dev --name init && tsx ./prisma/seed.ts'",
+    "test": "dotenv -e .env.test -- sh -c 'prisma migrate reset --force && prisma migrate dev --name init-test && jest'"
   },
   "dependencies": {
     "@hono/node-server": "^1.13.7",
