@@ -15,7 +15,7 @@
     "lint": "pnpm biome check . && eslint .",
     "lint:fix": "pnpm biome check . --write --unsafe && eslint . --fix",
     "seed": "dotenv -e .env.development -- sh -c 'prisma migrate reset --force && prisma migrate dev --name init && tsx ./prisma/seed.ts'",
-    "test": "dotenv -e .env.test -- sh -c 'prisma migrate reset --force && prisma migrate dev --name init-test && jest'"
+    "test": "dotenv -e .env.test -- sh -c 'jest'"
   },
   "dependencies": {
     "@hono/node-server": "^1.13.7",
@@ -46,6 +46,7 @@
     "@faker-js/faker": "^9.4.0",
     "@next/eslint-plugin-next": "^15.1.6",
     "@quramy/jest-prisma-node": "^1.8.1",
+    "@quramy/prisma-fabbrica": "^2.2.2",
     "@types/jest": "^29.5.14",
     "@types/node": "^20",
     "@types/react": "^19",

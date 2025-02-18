@@ -25,6 +25,7 @@ module.exports = {
     'plugin:react/jsx-runtime',
     'plugin:react-hooks/recommended',
   ],
+  ignorePatterns: ['**/fabbrica/*'],
   rules: {
     'react/jsx-sort-props': 'error',
     'import/order': [

@@ -1,4 +1,4 @@
-import { db } from '@/lib/db';
+import { defineBlogFactory } from '@/lib/fabbrica';
 import { honoTestClient } from '@/lib/hono-test-client';
 
 describe('GET /api/blogs', () => {
@@ -11,14 +11,8 @@ describe('GET /api/blogs', () => {
   });
 
   it('when one blog', async () => {
-    await db.blog.create({
-      data: {
-        title: 'testTitle',
-        content: 'testContent',
-        authorName: 'testAuthorName',
-        authorImage: 'testAuthorImage',
-      },
-    });
+    const blogFactory = defineBlogFactory();
+    await blogFactory.create();
     const res = await honoTestClient.api.blogs.$get();
     expect(res.status).toBe(200);
 
