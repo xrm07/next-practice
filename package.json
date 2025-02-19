@@ -8,15 +8,16 @@
   },
   "private": true,
   "scripts": {
-    "setup": "pnpm install && pnpm seed",
+    "build": "pathpida --ignorePath .gitignore && next build",
     "dev": "pnpm run dev:next & pnpm run dev:path",
     "dev:next": "next dev",
     "dev:path": "pathpida --ignorePath .gitignore --watch",
-    "build": "pathpida --ignorePath .gitignore && next build",
-    "start": "next start",
     "lint": "pnpm biome check . && eslint .",
     "lint:fix": "pnpm biome check . --write --unsafe && eslint . --fix",
+    "prisma:studio": "dotenv -e .env.development -- npx prisma studio",
     "seed": "dotenv -e .env.development -- sh -c 'prisma migrate reset --force && prisma migrate dev --name init && tsx ./prisma/seed.ts'",
+    "setup": "pnpm install && pnpm lefthook install && pnpm seed",
+    "start": "next start",
     "test": "dotenv -e .env.test -- sh -c 'prisma migrate reset --force && prisma migrate dev --name init-test && jest'"
   },
   "dependencies": {
