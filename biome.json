@@ -12,7 +12,8 @@
       "**/.vercel/**",
       "**/node_modules/**",
       "*.html",
-      "*.css"
+      "*.css",
+      "$path.ts"
     ]
   },
   "organizeImports": {
