@@ -2,6 +2,8 @@ import { db } from '@/lib/db';
 import { defineBlogFactory } from '@/lib/fabbrica';
 import { honoTestClient } from '@/lib/hono-test-client';
 
+const blogFactory = defineBlogFactory();
+
 describe('GET /api/blogs', () => {
   it('should return an empty list when there are no blogs', async () => {
     const res = await honoTestClient.api.blogs.$get();
@@ -15,7 +17,6 @@ describe('GET /api/blogs', () => {
 
   it('should return all blogs when multiple blogs exist', async () => {
     const blogCount = 10;
-    const blogFactory = defineBlogFactory();
     await blogFactory.createList(blogCount);
     const res = await honoTestClient.api.blogs.$get();
 
@@ -95,7 +96,6 @@ describe('GET /api/blogs/:id', () => {
   });
 
   it('when blog exists', async () => {
-    const blogFactory = defineBlogFactory();
     const blog = await blogFactory.create();
     const res = await honoTestClient.api.blogs[':id'].$get({
       param: { id: blog.id },
