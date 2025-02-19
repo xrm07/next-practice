@@ -43,7 +43,9 @@ describe('POST /api/blogs', () => {
     const data = await res.json();
     expect(data.title).toBe(params.title);
 
-    const foundBlog = db.blog.findFirst({ where: { title: params.title } });
+    const foundBlog = await db.blog.findFirst({
+      where: { title: params.title },
+    });
     expect(foundBlog).not.toBeNull();
   });
 
@@ -58,7 +60,9 @@ describe('POST /api/blogs', () => {
 
     expect(res.status).toBe(400);
 
-    const foundBlog = db.blog.findFirst({ where: { title: params.title } });
+    const foundBlog = await db.blog.findFirst({
+      where: { title: params.title },
+    });
     expect(foundBlog).toBeNull();
   });
 
@@ -73,7 +77,9 @@ describe('POST /api/blogs', () => {
 
     expect(res.status).toBe(400);
 
-    const foundBlog = db.blog.findFirst({ where: { title: params.title } });
+    const foundBlog = await db.blog.findFirst({
+      where: { title: params.title },
+    });
     expect(foundBlog).toBeNull();
   });
 });
