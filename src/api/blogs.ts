@@ -5,10 +5,19 @@ import { z } from 'zod';
 import { DEFAULT_AUTHOR_NAME, DEFAULT_AUTHOR_IMAGE } from '@/constants/blog';
 import { db } from '@/lib/db';
 
-const schema = z.object({
+const blogSchema = z.object({
+  title: z.string(),
+  content: z.string(),
+});
+
+const validBlogSchema = z.object({
   title: z.string().nonempty(),
   content: z.string().nonempty(),
 });
+
+const isValidBlog = (data: z.infer<typeof validBlogSchema>) => {
+  return validBlogSchema.safeParse(data).success;
+};
 
 export const blogs = new Hono()
   .get('/', async (c) => {
@@ -37,37 +46,28 @@ export const blogs = new Hono()
 
     return c.json({ blogs: shapedBlogs, total }, 200);
   })
-  .post(
-    '/',
-    zValidator('json', schema, (result, c) => {
-      if (!result.success) {
-        return c.json({ error: 'paramsが正しくありません' }, 400);
-      }
-    }),
-    async (c) => {
-      try {
-        const { title, content } = c.req.valid('json');
-        const blog = await db.blog.create({
-          data: {
-            title,
-            content,
-            authorName: DEFAULT_AUTHOR_NAME,
-            authorImage: DEFAULT_AUTHOR_IMAGE,
-          },
-        });
-        return c.json(blog, 201);
-      } catch (_error) {
-        return c.json({ error: 'ブログ作成中にエラーが発生しました' }, 500);
-      }
-    },
-  )
+  .post('/', zValidator('json', blogSchema), async (c) => {
+    const { title, content } = c.req.valid('json');
+    if (!isValidBlog({ title, content })) {
+      return c.json({ error: 'Invalid request parameter' }, 400);
+    }
+    const blog = await db.blog.create({
+      data: {
+        title,
+        content,
+        authorName: DEFAULT_AUTHOR_NAME,
+        authorImage: DEFAULT_AUTHOR_IMAGE,
+      },
+    });
+    return c.json(blog, 201);
+  })
   .get('/:id', async (c) => {
     const id = c.req.param('id');
     const blog = await db.blog.findUnique({
       where: { id },
     });
     if (!blog) {
-      return c.json({ error: 'ブログが見つかりません' }, 404);
+      return c.json({ error: 'Not found' }, 404);
     }
 
     const { authorName, authorImage, ...rest } = blog;
