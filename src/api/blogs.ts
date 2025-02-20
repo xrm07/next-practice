@@ -2,6 +2,10 @@ import { zValidator } from '@hono/zod-validator';
 import { Hono } from 'hono';
 import { z } from 'zod';
 
+import {
+  badRequestResponse,
+  notFoundResponse,
+} from '@/api/lib/error-responses';
 import { DEFAULT_AUTHOR_NAME, DEFAULT_AUTHOR_IMAGE } from '@/constants/blog';
 import { db } from '@/lib/db';
 
@@ -35,7 +39,6 @@ export const blogs = new Hono()
       }),
       db.blog.count(),
     ]);
-
     const shapedBlogs = blogs.map(({ authorName, authorImage, ...blog }) => ({
       ...blog,
       author: {
@@ -43,14 +46,14 @@ export const blogs = new Hono()
         image: authorImage,
       },
     }));
-
     return c.json({ blogs: shapedBlogs, total }, 200);
   })
   .post('/', zValidator('json', blogSchema), async (c) => {
     const { title, content } = c.req.valid('json');
     if (!isValidBlog({ title, content })) {
-      return c.json({ error: 'Invalid request parameter' }, 400);
+      return badRequestResponse(c);
     }
+
     const blog = await db.blog.create({
       data: {
         title,
@@ -67,7 +70,7 @@ export const blogs = new Hono()
       where: { id },
     });
     if (!blog) {
-      return c.json({ error: 'Not found' }, 404);
+      return notFoundResponse(c);
     }
 
     const { authorName, authorImage, ...rest } = blog;
@@ -78,6 +81,5 @@ export const blogs = new Hono()
         image: authorImage,
       },
     };
-
     return c.json(shapedBlog, 200);
   });
