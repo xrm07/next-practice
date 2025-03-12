@@ -1,5 +1,5 @@
+import { defineBlogFactory } from '@/__generated__/fabbrica';
 import { db } from '@/lib/db';
-import { defineBlogFactory } from '@/lib/fabbrica';
 import { honoTestClient } from '@/lib/hono-test-client';
 
 const blogFactory = defineBlogFactory();
